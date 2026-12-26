@@ -37,7 +37,7 @@ public class GameplayLoop{
         }
     } else {
         System.out.println("You can only go to sector 1 or 2\npick one:");
-        input = scanner.nextInt();
+        input = scanner.nextInt(); 
         while (input != 1 && input != 2) {
             System.out.println("You may only travel to sector 1 or 2: ");
             input = scanner.nextInt();
