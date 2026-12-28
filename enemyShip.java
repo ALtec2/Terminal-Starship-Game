@@ -10,10 +10,10 @@ public class enemyShip{
 "          ▒▒▒░░░░░░░░░░░░                          \n        ░░▓▓          ░░░░░░░░░░░░                 \n        ░░▓▓                  ▓▓▓▓▓▓▓▓             \n        ░░▓▓                        ░░░░░░         \n          ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    \n\n"
 	};
 	public enemyShip(){ 
-		slots[0] = "Rocket";
+		;
 	}
 
-	public void printShipDate(){
+	public void printShipData(){
 		System.out.println("Health: "+ health + " Shield: "+shield);
 		weapons.stateWeaponStats();
 	}
