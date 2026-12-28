@@ -15,6 +15,7 @@ public class GameplayLoop{
     if (m.getAmount() >= 12) { // Rows 0..11 can step to row 12; row 12 is the last row
         gameOver = true;
         System.out.println("Boss Time!");
+        m.initiateBossBattle();
         return;
     }
 
