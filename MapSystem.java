@@ -1,3 +1,4 @@
+import java.util.Scanner;
 public class MapSystem{
 	private int shipLocation = 1;
 	private int amount = 0;
@@ -15,6 +16,8 @@ public class MapSystem{
 	};
 	private enemyShip enemy = new enemyShip();
 	private playerShip player = new playerShip();
+	private Scanner scanner = new Scanner(System.in);
+	private int input2 = 0;
 
 
 	public MapSystem(){
@@ -56,36 +59,136 @@ public class MapSystem{
 		} 
 	}
 
-	public void updateMap(int shipNewLocation){
-		amount ++;
-		if(map[amount][shipNewLocation].equals("Starter Worlds")){
-			enemy.setStats(15, 5, new String[]{"Rocket"});
-			enemy.unpdateWeaponsBay();
-			player.fight(enemy);
-			coin += 15;
-			coin *= 1.05;
-		}
-		if(map[amount][shipNewLocation].equals(" Trader Ship  ")){
-			for(String s: openShop(coin)){
-				if(s.equals("Repair")){
-					player.addHealth((int)(Math.random*10)+20);
-				}
-				else if(s.equals("   rocket(3)   ")){
-					
-				}
-			}
-		}
-		map[amount-1][shipLocation] = events[4];
-		map[amount][shipNewLocation] = events[5];
-		shipLocation = shipNewLocation;
-		print();
+	public void updateMap(int shipNewLocation) {
+	    amount++;
+	    if (amount >= map.length) {
+	        return;
+	    }
+
+	    String currentCell = map[amount][shipNewLocation];
+
+	    if ("Starter Worlds".equals(currentCell)) {
+	        enemy.setStats(15, 5, new String[]{"rocket"});
+	        enemy.unpdateWeaponsBay();
+	        player.fight(enemy);
+	        coin += 4;
+	        coin = (int) Math.round(coin * 1.05);
+	    } 
+	    else if ("  Hive Worlds ".equals(currentCell)) {
+	        enemy.setStats(50, 15, new String[]{"rocket", "lance_rocket", "accelerator"});
+	        enemy.unpdateWeaponsBay();
+	        player.fight(enemy);
+	        coin += 12;
+	        coin = (int) Math.round(coin * 1.2);
+	    } 
+	    else if (" Trader Ship  ".equals(currentCell)) {
+	        shop.importShipSlots(player.weapons.getWeapons());
+	        String[] purchased = shop.openShop(coin);
+	        if (purchased != null) {
+	            for (String s : purchased) {
+	                if ("Repair".equals(s)) {
+	                    player.addHealth((int) (Math.random() * 10) + 20);
+	                }
+	            }
+	        }
+	        player.setWeaponSlots(shop.exportShipSlots());
+	    }
+	    else if (" Astroid Belts".equals(currentCell)) {
+	    	String input = "";
+	    	int events = (int)(Math.random()*4);
+	        if(events == 0){
+	        	System.out.println("There is a poorly hidden ambush");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+		        enemy.setStats(15, 5, new String[]{"rocket"});
+		        enemy.unpdateWeaponsBay();
+		        player.fight(enemy);
+		        coin += 4;
+		        coin = (int) Math.round(coin * 1.05);
+	        }
+	        else if(events == 1){
+	        	System.out.println("There is a hidden ambush");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+		        enemy.setStats(50, 15, new String[]{"rocket", "lance_rocket", "accelerator"});
+		        enemy.unpdateWeaponsBay();
+		        player.fight(enemy);
+		        coin += 12;
+		        coin = (int) Math.round(coin * 1.2);
+	        }
+	        else if(events == 3){
+	        	System.out.println("You found a shop");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+	        	shop.importShipSlots(player.weapons.getWeapons());
+		        String[] purchased = shop.openShop(coin);
+		        if (purchased != null) {
+		            for (String s : purchased) {
+		                if ("Repair".equals(s)) {
+		                    player.addHealth((int) (Math.random() * 10) + 20);
+		                }
+		            }
+		        }
+	        }
+	        else if(events == 4){
+	        	System.out.println("You see a repair shop(+50 hp and +50 shield)");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+	        	player.addHealth(50);
+	        	player.addShield(50);
+	        }
+	        else if(events == 5){
+	        	System.out.println("You found a unseen black hole");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+	        	System.out.println("As you put you ship to full throtal reverese");
+	        	System.out.println("You loose 50 hp");
+	        	player.addHealth(-50);
+	        	if(player.getHealth()<0){
+	        		System.out.println("Died to a black hole");
+	        	}
+	        }
+	        else if(events == 5){
+	        	System.out.println("You see a white van it says \"FrEe GUn\"");
+	        	input = scanner.nextLine();
+	        	input = scanner.nextLine();
+	        	System.out.println("As you pull up should you enter the van\n0) for yes\n1) for no");
+	        	input2 = scanner.nextInt();
+	        	if(input2 == 0){
+	        		if(Math.random()> .5){
+	        			System.out.println("You gain a free gun");
+	        			player.weapons.getFreeGun();
+	        		}
+	        	}
+	        	
+	        }
+
+	    }
+	    map[amount - 1][shipLocation] = events[4];
+	    map[amount][shipNewLocation] = events[5];
+	    shipLocation = shipNewLocation;
+	    print();
 	}
+
 
 	public int getShipLocation(){
 		return shipLocation;
 	}
 	public int getAmount(){
 		return amount;
+	}
+	public void initiateBossBattle(){
+		enemy.setStats(250, 51, new String[]{"rocket","lance_rocket","accelerator"});
+		enemy.unpdateWeaponsBay();
+		player.fight(enemy);
+		if(player.getHealth() > 0){
+			System.out.println("You win!!!");
+			System.out.println("Final Build");
+			player.printShipData();
+		}
+		else{
+			System.out.println("Died to Boss");
+		}
 	}
 
 }
