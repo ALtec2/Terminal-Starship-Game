@@ -4,14 +4,14 @@ public class playerShip{
 	private int shield = 50;
 	private int count = 1;
 	private String[] slots = new String[5];
-	private Weapon weapons = new Weapon();
+	public Weapon weapons = new Weapon();
 	private String[] spaceshipImage = {
 "          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒                           |\n    ░░░░▒▒▓▓          ▒▒▒▒▒▒▒▒▒▒                   |\n  ░░▒▒▒▒▓▓▓▓                  ▓▓▓▓▓▓▓▓             |\n    ░░▒▒▓▓▓▓                        ▒▒▒▒▒▒         |\n          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒     |\n\n", 
 "          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒                  ░░░░     |\n        ░░▓▓          ▒▒▒▒▒▒▒▒▒▒        ░░▒▒▒▒░░   |\n    ░░▒▒▓▓▓▓                  ▓▓▓▓▓▓▓▓░░▒▒▓▓▓▓▒▒░░ |\n      ░░▒▒▓▓                        ▒▒▒▒▓▓▓▓▒▒░░   |\n          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒     |\n\n",
 "          ▒▒▒░░░░░░░░░░░░                          |\n        ░░▓▓          ░░░░░░░░░░░░                 |\n        ░░▓▓                  ▓▓▓▓▓▓▓▓             |\n        ░░▓▓                        ░░░░░░         |\n          ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░    |\n\n"
 	};
 	public playerShip(){ 
-		slots[0] = "Rocket";
+		slots[0] = "rocket";
 		weapons.setWeaponSlots(slots);
 	}
 
@@ -34,12 +34,20 @@ public class playerShip{
 	}
 
 	public void fight(enemyShip enemy){
+		weapons.restartTurnCounter();
+		enemy.weapons.restartTurnCounter();
 		while(health > 0 && enemy.health > 0){
 			enemy.takeDamage(weapons.damage());
 			takeDamage(enemy.weapons.damage());
+			//
+			//enemy.printShipData();
 		}
-		shield+= 5;
 		printShipData();
+		if(getHealth()<0){
+    		System.out.println("Died to a rando");
+    	}
+		shield+= 5;
+		
 	}
 	public void takeDamage(int damage){
 		if(shield > 0){
@@ -52,11 +60,20 @@ public class playerShip{
 	public void addHealth(int health){
 		this.health+=health;
 	}
+	public void addShield(int health){
+		this.shield+=shield;
+	}
 
 	public void setWeaponSlots(String[] newSlots) {
         slots = Arrays.copyOf(newSlots, slots.length);
         weapons.setWeaponSlots(slots);
     }
-			
+    public int getHealth() {
+    	return health;
+    }
+    public void getFreeGun(){
+        weapons.getFreeGun();
+    }
+
 
 }
