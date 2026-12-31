@@ -16,13 +16,18 @@ __________▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒�
 ## How to run
 - Just click on the demo link here: https://altecs.itch.io/terminal-star-game
 - Download it and have fun playing :)
-- 
+
 # Disclamer
 - It doesn't tell you that you loss until the end (Just a slight bug)
 
 ## How I made it
 - I used sublime to create the code
 - I also used https://docs.oracle.com/
+##Astroid
+- astroid are random event
+- Some will kill you
+- Some will just give the normal events like boss events
+- Some will give you a gun :)
 
 ## Demo
 - here is the demo link https://altecs.itch.io/terminal-card-game
