@@ -1,6 +1,10 @@
 # Terminal Starship
 
-
+          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+    ░░░░▒▒▓▓          ▒▒▒▒▒▒▒▒▒▒
+  ░░▒▒▒▒▓▓▓▓                  ▓▓▓▓▓▓▓▓ 
+    ░░▒▒▓▓▓▓                        ▒▒▒▒▒▒      
+          ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 ## Why I made it
 - I was bored and I wanted something easy to do
 
