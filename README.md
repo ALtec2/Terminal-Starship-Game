@@ -1,4 +1,6 @@
 # Terminal Starship
+
+<img width="457" height="619" alt="Screen Shot 2026-12-27 at 8 56 23 PM" src="https://github.com/user-attachments/assets/0843f7fc-3588-4aa2-89b8-73b2fc81aa58" />
 /
 __________▒▒▒▒▒▒▒▒▒▒▒▒▒▒                           
 ____░░░░▒▒▓▓___________▒▒▒▒▒▒▒▒▒▒                   
